@@ -1,27 +1,35 @@
-Internship Records API
 
-Project Description
+# Internship Records API
 
-This project is a REST API for managing internship records using Node.js, Express.js and SQLite.
+## Description
+A REST API to manage internship records.
 
-Technologies Used
-
+## Technologies
 - Node.js
 - Express.js
 - SQLite
 - JavaScript
 
-Features
+## Features
+- Create internship records
+- View all internship records
+- Update internship records
+- Delete internship records
+- Input validation
+- Error handling
 
-- Manage internship records
-- Store internship details
-- Retrieve internship records
-- REST API architecture
+## API Endpoints
 
-Project Purpose
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/internships | View records |
+| POST | /api/internships | Add record |
+| PUT | /api/internships/:id | Update record |
+| DELETE | /api/internships/:id | Delete record |
 
-The purpose of this project is to develop an API to manage internship records efficiently.
+## Installation
+npm install
 
-Author
+## Run
+npm start
 
-Tejashria20
