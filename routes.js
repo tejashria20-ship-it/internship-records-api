@@ -28,4 +28,47 @@ router.post("/", (req, res) => {
     );
 });
 
+// Update internship
+router.put("/:id", (req, res) => {
+    const { company, role, status } = req.body;
+
+    db.run(
+        "UPDATE internships SET company=?, role=?, status=? WHERE id=?",
+        [company, role, status, req.params.id],
+        function(err) {
+            if (err) return res.status(500).json({ error: err.message });
+            if (!this.changes)
+                return res.status(404).json({ error: "Not found" });
+            res.json({ message: "Updated successfully" });
+        }
+    );
+});
+
+// Delete internship
+router.delete("/:id", (req, res) => {
+    db.run(
+        "DELETE FROM internships WHERE id=?",
+        [req.params.id],
+        function(err) {
+            if (err) return res.status(500).json({ error: err.message });
+            if (!this.changes)
+                return res.status(404).json({ error: "Not found" });
+            res.json({ message: "Deleted successfully" });
+        }
+    );
+});
+// Update internship
+router.put("/:id", (req, res) => {
+    const { company, role, status } = req.body;
+    db.run(
+        "UPDATE internships SET company=?, role=?, status=? WHERE id=?",
+        [company, role, status, req.params.id],
+        function(err) {
+            if (err) return res.status(500).json({ error: err.message });
+            if (!this.changes)
+                return res.status(404).json({ error: "Not found" });
+            res.json({ message: "Updated successfully" });
+        }
+    );
+});
 module.exports = router;
